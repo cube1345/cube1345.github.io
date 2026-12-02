@@ -1,0 +1,22 @@
+featured:
+  - post: wu-ren-ji-di-mian-zhan-tai
+    title: 空地两栖巡检机器人与机巢
+    description: 负责出入巢、返航驻停状态机和机巢固件，联调无人机、上位机与机巢的指令和反馈。
+    stack: [ROS 1, SLAM 容错, Modbus UDP, A/B OTA]
+    result: 第二代机巢主控成本百元以内，验签与解密约 45 ms
+  - path: portfolio/crawler/
+    title: 履带车与无人机协同
+    description: 独立开发履带车底盘软件，设计双核控制架构、控制权仲裁和六路电机闭环方案。
+    stack: [HPM6P00, RT-Thread AMP, CAN MIT, USB 转 CAN]
+    result: 10 ms 仲裁周期，实板验证双核通信与 STOP 回执
+  - post: dian-sai-che-zai-ping-heng-kong-zhi-xi-tong
+    title: 车载视觉平衡控制
+    description: 负责 MCU 软件和 PCB 设计，通过视觉反馈和速度阻尼控制车辆循迹时的钢球平衡。
+    cover: /images/posts/dian-sai-che-zai-ping-heng-kong-zhi-xi-tong/01.jpg
+    stack: [YOLOv8, STM32, FreeRTOS, 串级 PID]
+    result: 约 30 FPS 识别，2 s 内将球位置误差控制在 ±0.5 cm
+  - post: ji-yu-ego-planner-de-wu-ren-ji-bi-zhang
+    title: 多模态融合无人机避障
+    description: 负责仿真避障算法，融合深度相机与 LiDAR 点云，打通局部建图与在线重规划。
+    stack: [ROS 2, EGO-Planner, Log-odds, B-spline]
+    result: 路径长度由 23.38 m 降至 23.06 m，加速度 RMS 由 9.10 降至 6.28

@@ -72,7 +72,7 @@ hexo.extend.generator.register('post', locals => {
     return data
   }
 
-  const posts = locals.posts.sort('date').toArray()
+  const posts = (locals.all_posts || locals.posts).sort('date').toArray()
   const { length } = posts
 
   return posts.map((post, i) => {

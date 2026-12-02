@@ -1,0 +1,40 @@
+#article-container.container
+  - const posts = site.portfolio_posts ? site.portfolio_posts.toArray() : []
+  - const featured = (site.data.portfolio || {}).featured || []
+  - const selected = new Set(featured.map(project => project.post).filter(Boolean))
+  - const remaining = posts.filter(post => !selected.has(post.slug)).sort((a, b) => (a.order || 999) - (b.order || 999))
+  link(rel='stylesheet' href=url_for('/portfolio/portfolio.css'))
+  .portfolio.portfolio-refresh
+    .portfolio-intro!= page.content
+    if featured.length
+      section(aria-labelledby='portfolio-featured')
+        h2#portfolio-featured 精选项目
+        .portfolio-featured
+          each project in featured
+            - const post = posts.find(p => p.slug === project.post)
+            - const path = project.path || (post && post.path)
+            - const cover = project.cover || (post && project.post !== 'ji-yu-ego-planner-de-wu-ren-ji-bi-zhang' && post.cover)
+            if path
+              article.portfolio-feature
+                if cover
+                  a.portfolio-feature-image(href=url_for(path) tabindex='-1' aria-hidden='true')
+                    img(src=url_for(cover) alt='' loading='lazy')
+                .portfolio-feature-content
+                  h3
+                    a(href=url_for(path))= project.title
+                  p= project.description
+                  ul.portfolio-tech(aria-label='核心技术')
+                    each item in project.stack
+                      li= item
+                  p.portfolio-result= project.result
+    each group in [{ name: '其他软件项目', value: '软件', id: 'portfolio-software' }, { name: '硬件与 PCB', value: '硬件', id: 'portfolio-hardware' }]
+      - const articles = remaining.filter(post => post.group === group.value)
+      if articles.length
+        section(aria-labelledby=group.id)
+          h2(id=group.id)= group.name
+          ul.portfolio-project-list
+            each article in articles
+              li
+                a(href=url_for(article.path))= article.title
+                if article.description
+                  p= article.description

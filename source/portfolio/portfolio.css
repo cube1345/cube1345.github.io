@@ -1,0 +1,100 @@
+#article-container .portfolio-refresh {
+  --project-accent: #2f6f66;
+  --project-border: rgba(100, 116, 139, .25);
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+.portfolio-refresh .portfolio-intro {
+  opacity: .82;
+}
+
+.portfolio-refresh section + section {
+  margin-top: 2rem;
+}
+
+.portfolio-refresh .portfolio-featured,
+.portfolio-refresh .portfolio-project-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.portfolio-refresh .portfolio-feature {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--project-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.portfolio-refresh .portfolio-feature-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center;
+  margin: 0;
+}
+
+.portfolio-refresh .portfolio-feature-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1rem 1.15rem;
+}
+
+#article-container .portfolio-refresh h3 {
+  margin: 0 0 .4rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.portfolio-refresh .portfolio-feature-content p {
+  margin: 0 0 .65rem;
+}
+
+#article-container .portfolio-refresh .portfolio-tech,
+#article-container .portfolio-refresh .portfolio-project-list {
+  padding: 0;
+  list-style: none;
+}
+
+.portfolio-refresh .portfolio-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .75rem;
+  margin: 0 0 .75rem;
+  font-size: .85rem;
+}
+
+.portfolio-refresh .portfolio-feature-content .portfolio-result {
+  margin: auto 0 0;
+  padding-top: .65rem;
+  border-top: 1px solid var(--project-border);
+  font-weight: 600;
+}
+
+.portfolio-refresh .portfolio-project-list > li {
+  border-top: 1px solid var(--project-border);
+  padding-top: .65rem;
+}
+
+.portfolio-refresh .portfolio-project-list p {
+  margin: .25rem 0 0;
+  opacity: .8;
+}
+
+.portfolio-refresh a:focus-visible {
+  outline: 2px solid var(--project-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .portfolio-refresh .portfolio-featured,
+  .portfolio-refresh .portfolio-project-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

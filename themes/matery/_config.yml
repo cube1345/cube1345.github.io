@@ -21,6 +21,7 @@ nav:
 menu:
   首页: / || fas fa-house
   归档: /archives || fas fa-box-archive
+  作品集: /portfolio/ || fas fa-diagram-project
   索引: /navigation || fas fa-compass
   工具: /tools || fas fa-screwdriver-wrench
   友链: /friends || fas fa-link
