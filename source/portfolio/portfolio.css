@@ -9,6 +9,17 @@
   opacity: .82;
 }
 
+.portfolio-refresh .portfolio-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.portfolio-refresh h2[id] {
+  scroll-margin-top: 5rem;
+}
+
 .portfolio-refresh section + section {
   margin-top: 2rem;
 }

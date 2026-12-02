@@ -5,4 +5,4 @@ type: portfolio
 top_img: false
 comments: false
 ---
-机器人控制、感知规划与嵌入式系统。
+收录机器人控制、感知规划、嵌入式软件与硬件设计项目。
